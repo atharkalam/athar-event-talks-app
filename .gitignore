@@ -1,0 +1,40 @@
+# Python & Flask
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+# Virtual environment
+*.egg-info/
+
+# Flask specific
+instance/
+.webassets-cache
+
+# IDE / editor
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# macOS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Secrets / environment files
+.env
+.env.*
+
+# Generated files
+static/css/*.css.map
+static/js/*.js.map
+
+# Others
+*.sqlite3

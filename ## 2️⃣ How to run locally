@@ -1,0 +1,45 @@
+## 2️⃣ How to run locally
+  Create a virtual environment (optional but recommended) and install the dependencies:
+    # From the project root                                                                                         
+    python3 -m venv .venv                                                                                           
+    source .venv/bin/activate          # macOS / Linux                                                              
+    pip install -r requirements.txt                                                                                 
+
+  Then start the Flask development server:
+
+    python app.py                                                                                                   
+
+  │ The server runs on  http://127.0.0.1:5000/ .
+  │ In production you’d launch it with a WSGI server (e.g.,  gunicorn -w 4 app:app ).
+  ──────
+  ## 3 What you’ll see
+
+  • A header with a Refresh button (spins while loading).
+  • A stats bar displaying the number of notes and the last refresh time.
+  • A list of release‑note cards, each showing title, date, a snippet of the content, and two actions:
+      • Read full note – opens the original Google Cloud page in a new tab.
+      • Post – opens Twitter’s compose window pre‑filled with a nicely formatted tweet.
+  • Selecting a card (clicking anywhere on it except the links/buttons) highlights it, enabling the tweet button.
+  • Toast notifications appear at the bottom when the feed is refreshed.
+  ──────
+  ## 4 Next steps / optional tweaks
+
+   Goal                    | How
+  -------------------------|----------------------------------------------------------------------------------------
+   Production‑grade server | Replace  app.run(debug=True)  with a WSGI server ( gunicorn ,  uvicorn , etc.).
+   Longer cache or Redis   | Swap the simple dict ( _cache ) for a persistent cache (Redis, Memcached) if you
+                           | expect many users.
+   Deploy                  | Push the repo to a cloud provider (Heroku, Render, Fly.io, GCP Cloud Run). The
+                           | requirements.txt  and  app.py  are all that’s needed.
+   Add a  .gitignore       | Create a file listing  __pycache__/ ,  .venv/ ,  *.pyc , etc. (omitted here for
+                           | brevity).
+   Improve accessibility   | Run the a11y‑debugging skill if you need a full audit.
+  ──────
+  ## 5 Artifact – README (click to view)
+
+  README.md
+
+  (If the file does not yet exist, the below  write_to_file  call will create it.)
+  ──────
+  Let me know if you’d like any further enhancements (e.g., Dockerisation, CI pipeline, deeper UI customisations) or
+  if you want the app deployed somewhere.
